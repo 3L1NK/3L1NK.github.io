@@ -8,7 +8,7 @@ const StudyExperience = () => {
 
         <div className="edu-container flex flex-col space-y-8">
           {studyExperiences.map(
-            ({ icon, institution, degree, details }, index) => (
+            ({ icon, institution, degree, duration, details }, index) => (
               <div
                 key={index}
                 className="flex items-start space-x-4"
@@ -29,6 +29,7 @@ const StudyExperience = () => {
                 <div>
                   <p className="font-bold text-white-800">{institution}</p>
                   <p className="text-sm text-gray-400">{degree}</p>
+                  {duration && <p className="text-sm text-gray-400">{duration}</p>}
                   <p className="text-sm text-gray-500 mt-2">{details}</p>
                 </div>
               </div>
