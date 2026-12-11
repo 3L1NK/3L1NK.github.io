@@ -14,9 +14,11 @@ const App = () => {
       <Hero />
       <About />
       <WorkExperience />
-      <StudyExperience />
       <Projects />
-      <Contact />
+      <div className="c-space my-20 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
+        <StudyExperience />
+        <Contact />
+      </div>
       <Footer />
     </main>
   );

@@ -1,6 +1,9 @@
-const Button = ({ name, isBeam = false, containerClass = '', onClick, type = 'button' }) => {
+const Button = ({ name, isBeam = false, containerClass = '', href, onClick, type = 'button' }) => {
+  const Element = href ? 'a' : 'button';
+  const elementProps = href ? { href } : { type };
+
   return (
-    <button type={type} className={`btn ${containerClass}`} onClick={onClick}>
+    <Element {...elementProps} className={`btn ${containerClass}`} onClick={onClick}>
       {isBeam && (
         <span className="relative flex h-3 w-3">
           <span className="btn-ping"></span>
@@ -8,7 +11,7 @@ const Button = ({ name, isBeam = false, containerClass = '', onClick, type = 'bu
         </span>
       )}
       {name}
-    </button>
+    </Element>
   );
 };
 

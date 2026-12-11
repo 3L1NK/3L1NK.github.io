@@ -2,7 +2,7 @@ import { studyExperiences } from '../constants/index.js';
 
 const StudyExperience = () => {
   return (
-    <section className="c-space my-20" id="education">
+    <section className="min-w-0" id="education">
       <div className="w-full text-white-600">
         <p className="head-text mb-8">My Education</p>
 
@@ -18,6 +18,7 @@ const StudyExperience = () => {
                   <img
                     src={icon}
                     alt={`${institution} logo`}
+                      loading="lazy"
                     className="w-14 h-14 rounded-full bg-gray-800 p-2"
                   />
                   {index !== studyExperiences.length - 1 && (

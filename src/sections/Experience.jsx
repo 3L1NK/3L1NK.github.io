@@ -1,10 +1,9 @@
-import { Suspense, useState } from 'react';
-import { Canvas } from '@react-three/fiber';
-import { OrbitControls } from '@react-three/drei';
+import { lazy, useState } from 'react';
 
-import Developer from '../components/Developer.jsx';
-import CanvasLoader from '../components/Loading.jsx';
+import NearViewport from '../components/NearViewport.jsx';
 import { workExperiences } from '../constants/index.js';
+
+const ExperienceScene = lazy(() => import('../components/ExperienceScene.jsx'));
 
 const WorkExperience = () => {
   const [animationName, setAnimationName] = useState('idle');
@@ -15,17 +14,10 @@ const WorkExperience = () => {
         <p className="head-text">My Work Experience</p>
 
         <div className="work-container">
-          <div className="work-canvas">
-            <Canvas>
-              <ambientLight intensity={7} />
-              <spotLight position={[10, 10, 10]} angle={0.15} penumbra={1} />
-              <directionalLight position={[10, 10, 10]} intensity={1} />
-              <OrbitControls enableZoom={false} maxPolarAngle={Math.PI / 2} />
-
-              <Suspense fallback={<CanvasLoader />}>
-                <Developer position-y={-3} scale={3} animationName={animationName} />
-              </Suspense>
-            </Canvas>
+          <div className="work-canvas relative min-h-40 min-w-0">
+            <NearViewport className="absolute inset-0">
+              <ExperienceScene animationName={animationName} />
+            </NearViewport>
           </div>
 
           <div

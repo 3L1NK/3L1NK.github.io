@@ -16,13 +16,13 @@ export const navLinks = [
   },
   {
     id: 4,
-    name: 'Education',
-    href: '#education',
+    name: 'Projects',
+    href: '#projects',
   },
   {
     id: 5,
-    name: 'Projects',
-    href: '#projects',
+    name: 'Education',
+    href: '#education',
   },
   {
     id: 6,
@@ -70,7 +70,7 @@ export const myProjects = [
     title: 'MURMEL - AI Robot Orientation Detection',
     desc: 'It\'s like the disney cartoon wall-E, but made into real-life. The MURMEL Project is an autonomous waste collection robot developed at TU Berlin. Using machine learning, computer vision and ROS, it efficiently detects, aligns and empties urban litter bins, reducing CO₂ emissions and enhancing sustainability.',
     subdesc:
-      'I contributed to MURMEL by implementing ML models, computer vision techniques and refining sensor fusion to improve object detection, orientation accuracy and overall system efficiency in dynamic urban environments.',
+      'I collaborated with Berliner Stadtreinigung to build a real-time orientation detection model with TensorFlow and ROS. The model reached 93% accuracy, and I built the data preprocessing, inference, and visualization workflows used for testing.',
     href: 'https://www.tu.berlin/en/mpm/research/projects/murmel',
     texture: '/textures/project/project1.mp4',
     logo: '/assets/mpm.png',
@@ -238,7 +238,7 @@ export const workExperiences = [
     duration: 'January 2026 – Present',
     title: [
       'Built and deployed two production AI voice agents for candidate onboarding and cold outreach, handling about 4,000 calls per day to screen candidates and recommend relevant jobs.',
-      'Designed conversational workflows in ElevenLabs, including prompts, LLM selection, guardrails, and edge-case handling, and began migrating them to LiveKit.',
+      'Designed conversational workflows in ElevenLabs, including prompts, LLM selection, guardrails, and edge-case handling. Began migrating to LiveKit and extending the workflows to WhatsApp Business.',
       'Built and maintained AWS infrastructure using ECS and Docker, including CI/CD, application logging, and secrets configuration.',
       'Developed REST APIs and database workflows that connect voice agents to candidate information, call history, and call outcomes.',
       'Partnered with operations and product teams to identify bottlenecks, prototype workflows, and bring them into production.',
