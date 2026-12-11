@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 
 import useAlert from '../hooks/useAlert.js';
 import Alert from '../components/Alert.jsx';
+import { socialLinks } from '../constants/index.js';
 
 const SUBMIT_COOLDOWN_MS = 30_000;
 
@@ -59,6 +60,11 @@ const Contact = () => {
       return;
     }
 
+    if (['localhost', '127.0.0.1'].includes(window.location.hostname)) {
+      showAlert({ text: 'This preview cannot send messages. Use the live site or reach out on LinkedIn.', type: 'danger' });
+      return;
+    }
+
     const submission = JSON.stringify(trimmedForm);
     const now = Date.now();
     if (submission === lastSubmittedMessage.current) {
@@ -78,10 +84,6 @@ const Contact = () => {
     setLoading(true);
 
     try {
-      if (['localhost', '127.0.0.1'].includes(window.location.hostname)) {
-        throw new Error('Netlify Forms delivery is only available on the deployed site.');
-      }
-
       const response = await fetch('/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -100,7 +102,7 @@ const Contact = () => {
     } catch (error) {
       console.error('Netlify Forms contact form error:', error);
       showAlert({
-        text: 'Sorry, your message could not be sent. Please try again after the site is deployed.',
+        text: 'Your message could not be sent. Please try again or reach out on LinkedIn.',
         type: 'danger',
       });
     } finally {
@@ -109,18 +111,26 @@ const Contact = () => {
   };
 
   return (
-    <section className="c-space my-20" id="contact">
+    <section className="min-w-0" id="contact">
       {alert.show && <Alert {...alert} />}
 
-      <div className="relative min-h-screen flex items-center justify-center flex-col">
-        <img src="/assets/terminal.png" alt="terminal-bg" className="absolute inset-0 min-h-screen" />
+      <div className="grid gap-7 rounded-2xl border border-black-300 bg-black-200/70 p-6 sm:p-8">
+        <div className="relative z-10">
+          <h2 className="head-text">Get in touch</h2>
+          <p className="mt-4 max-w-md text-base leading-7 text-white-600">
+            Have an AI project in mind or hiring for an engineering role? Send me a short note.
+          </p>
+          <a
+            className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-lg border border-black-300 px-4 text-white transition-colors hover:border-cyan-300 hover:text-cyan-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+            href={socialLinks.linkedin}
+            target="_blank"
+            rel="noreferrer"
+          >
+            View LinkedIn profile <span aria-hidden="true">↗</span>
+          </a>
+        </div>
 
         <div className="contact-container">
-          <h3 className="head-text">Let&apos;s connect</h3>
-          <p className="text-lg text-white-600 mt-3">
-            Whether you want to share feedback or bring a unique project to life, I&apos;m happy to connect.
-          </p>
-
           <form
             ref={formRef}
             name="contact"
@@ -129,7 +139,7 @@ const Contact = () => {
             netlify-honeypot="bot-field"
             onSubmit={handleSubmit}
             noValidate
-            className="mt-12 flex flex-col space-y-7"
+            className="flex flex-col gap-6"
           >
             <input type="hidden" name="form-name" value="contact" />
 
@@ -156,6 +166,8 @@ const Contact = () => {
                 onChange={handleChange}
                 className="field-input"
                 placeholder="ex., John Doe"
+                autoComplete="name"
+                required
                 aria-labelledby="contact-name-label"
                 aria-invalid={Boolean(errors.name)}
                 aria-describedby={errors.name ? 'contact-name-error' : undefined}
@@ -173,6 +185,8 @@ const Contact = () => {
                 onChange={handleChange}
                 className="field-input"
                 placeholder="ex., johndoe@gmail.com"
+                autoComplete="email"
+                required
                 aria-labelledby="contact-email-label"
                 aria-invalid={Boolean(errors.email)}
                 aria-describedby={errors.email ? 'contact-email-error' : undefined}
@@ -188,6 +202,7 @@ const Contact = () => {
                 value={form.message}
                 onChange={handleChange}
                 rows={5}
+                required
                 className="field-input"
                 placeholder="Share your thoughts or inquiries..."
                 aria-labelledby="contact-message-label"

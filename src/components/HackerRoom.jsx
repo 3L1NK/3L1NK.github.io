@@ -2,11 +2,12 @@
 
 import { useGLTF, useTexture } from '@react-three/drei';
 
+const deskTextures = ['/textures/desk/monitor.png', '/textures/desk/screen.webp'];
+
 export function HackerRoom(props) {
   const { nodes, materials } = useGLTF('/models/hacker-room.glb');
 
-  const monitortxt = useTexture('textures/desk/monitor.png');
-  const screenTxt = useTexture('textures/desk/screen.png');
+  const [monitortxt, screenTxt] = useTexture(deskTextures);
 
   return (
     <group {...props} dispose={null}>
@@ -35,3 +36,4 @@ export function HackerRoom(props) {
 }
 
 useGLTF.preload('/models/hacker-room.glb');
+useTexture.preload(deskTextures);

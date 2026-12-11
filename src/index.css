@@ -4,13 +4,84 @@
 @tailwind components;
 @tailwind utilities;
 
-* {
+html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
   background: #010103;
   font-family: 'General Sans', sans-serif;
+}
+
+.hero {
+  min-height: max(42rem, 100vh);
+  min-height: max(42rem, 100svh);
+}
+
+.hero-copy {
+  padding-top: clamp(6rem, 15svh, 9rem);
+  text-wrap: balance;
+}
+
+.hero-story {
+  padding-top: clamp(19rem, 44svh, 31rem);
+  padding-bottom: max(1.75rem, env(safe-area-inset-bottom));
+}
+
+@media (max-width: 639px) {
+  .hero-copy { padding-top: 6rem; }
+}
+
+.hero-sky {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 8% 17%, #b4cfff8c 0 1px, transparent 2px),
+    radial-gradient(circle at 30% 11%, #c9d8ff55 0 1px, transparent 2px),
+    radial-gradient(circle at 81% 15%, #c9d8ff88 0 1px, transparent 2px),
+    radial-gradient(circle at 93% 27%, #d7ecff99 0 1px, transparent 2px),
+    radial-gradient(circle at 7% 41%, #75a8de88 0 1px, transparent 2px),
+    radial-gradient(circle at 18% 52%, #d7ecff55 0 1px, transparent 2px),
+    radial-gradient(circle at 88% 49%, #c9d8ff66 0 1px, transparent 2px),
+    radial-gradient(circle at 95% 61%, #75a8de88 0 1px, transparent 2px),
+    radial-gradient(circle at 12% 71%, #c9d8ff88 0 1px, transparent 2px),
+    radial-gradient(circle at 74% 77%, #b4cfff77 0 1px, transparent 2px),
+    radial-gradient(circle at 87% 90%, #d7ecff66 0 1px, transparent 2px);
+}
+
+.hero-meteor-track {
+  position: absolute;
+  transform: rotate(var(--meteor-angle));
+}
+
+.hero-meteor {
+  display: block;
+  width: var(--meteor-width);
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, transparent, #8db9ed88 75%, #f0f8ff);
+  opacity: 0;
+  animation: hero-meteor var(--meteor-duration) linear var(--meteor-delay) infinite;
+}
+
+@keyframes hero-meteor {
+  0% { opacity: 0; transform: translateX(0); }
+  7% { opacity: .8; }
+  22% { opacity: .6; }
+  32%, 100% { opacity: 0; transform: translateX(clamp(120px, 24vw, 300px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-meteor { animation: none; }
 }
 
 @layer utilities {
@@ -57,7 +128,16 @@ body {
 
   /* hero section */
   .hero_tag {
-    @apply text-center xl:text-6xl md:text-5xl sm:text-4xl text-3xl font-generalsans font-black !leading-normal;
+    @apply text-center xl:text-6xl md:text-5xl sm:text-4xl text-[clamp(1.5rem,7.5vw,1.875rem)] font-generalsans font-black !leading-normal;
+  }
+
+  .globe-pin {
+    @apply pointer-events-none relative h-3 w-3 rounded-full border-2 border-white bg-cyan-300 shadow-[0_0_16px_4px_rgba(103,232,249,0.65)];
+  }
+
+  .globe-pin::after {
+    content: 'Berlin';
+    @apply absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-md border border-cyan-300/50 bg-black-200 px-2 py-1 text-xs font-semibold text-white;
   }
 
   /* about section */
@@ -122,7 +202,7 @@ body {
 
   /* contact section */
   .contact-container {
-    @apply max-w-xl relative z-10 sm:px-10 px-5 mt-12;
+    @apply w-full max-w-none relative z-10;
   }
 
   .field-label {
@@ -130,11 +210,11 @@ body {
   }
 
   .field-input {
-    @apply w-full bg-black-300 px-5 py-2 min-h-14 rounded-lg placeholder:text-white-500 text-lg text-white-800 shadow-black-200 shadow-2xl focus:outline-none;
+    @apply w-full bg-black-300 px-5 py-3 min-h-14 rounded-lg placeholder:text-white-500 text-base text-white-800 border border-black-300 focus:border-cyan-300 focus:outline-none focus:ring-2 focus:ring-cyan-300/30;
   }
 
   .field-btn {
-    @apply bg-black-500 px-5 py-2 min-h-12 rounded-lg shadow-black-200 shadow-2xl flex justify-center items-center text-lg text-white gap-3;
+    @apply bg-cyan-300 px-5 py-2 min-h-12 rounded-lg flex justify-center items-center text-base font-semibold text-black-100 hover:bg-cyan-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white gap-3 transition-colors;
   }
 
   .field-btn_arrow {

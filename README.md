@@ -1,130 +1,39 @@
-# 3L1NK Personal Portfolio Website
+# Eric Rusli · Applied AI Engineer
 
-### Live Preview
-Check out the live version of my portfolio here:  [**3L1NK Website Portfolio**](https://ericrusli-portofolio.netlify.app/)
+Berlin-based engineer building conversational AI systems and the infrastructure behind them. This portfolio is my online résumé, with work in voice AI, backend engineering, and data systems.
 
----
+[View the portfolio](https://ericrusli-portofolio.netlify.app/) · [LinkedIn](https://www.linkedin.com/in/eric-rusli/)
 
-## Technologies Used
-- **Frontend**: React.js + Vite
-- **Styling**: Tailwind CSS
-- **3D/Animation**: Three.js, React Three Fiber, Drei, GSAP
-- **AI/data stack**: FastAPI, Python, Docker, AWS, SQL, Airflow, PostgreSQL
-- **Deployment**: Netlify
+## Career highlights
 
----
+| Experience | Work |
+| --- | --- |
+| **Pflegia** · Applied AI Engineer | Deployed two production voice agents for candidate onboarding and outreach, handling about 4,000 calls per day. Built recruitment integrations, AWS infrastructure, and funnel analytics. |
+| **Lanch** · Software Engineer | Delivered a self-service workflow app for operations across 550+ stores, cutting delivery area setup from hours to minutes. Automated finance workflows with Python, SQL, and Airflow. |
+| **ZEISS** · Working Student, Data & Process Engineering | Built Python scripts for production data cleaning, validation, and reporting. |
 
-## Features
-- **Responsive Design**: Fully optimized for all screen sizes, from desktop to mobile.
-- **Dynamic Projects Section**: Showcases my latest projects with hover effects and links.
-- **About Me Section**: Highlighting my skills, experience and career goals.
-- **Contact Form**: Users can easily get in touch with me via the integrated form.
+## Selected projects
 
----
+- **Graph-Based Forecasting** — Benchmarked five approaches to multi-asset forecasting and deployed an interactive dashboard on GCP.
+- **Robot Orientation Detection** — Built a TensorFlow and ROS model for the MURMEL waste collection robot with Berliner Stadtreinigung, reaching 93% model accuracy.
 
-## Repository Overview
-This GitHub repository contains the source code for my portfolio. Feel free to explore the files and structure:
-- `src/`: Main source folder with React components.
-- `public/`: Static assets like images and icons.
-- `package.json`: JavaScript project metadata, dependencies and npm scripts.
-- `package-lock.json`: Locked dependency versions. This is the npm equivalent of a reproducible requirements file.
-- `.nvmrc`: Recommended Node.js version for this project.
-- `.env.example`: Example environment variables for the contact form.
-- `README.md`: Project documentation (this file).
+## Education
 
----
+- M.Sc. Business Informatics, Humboldt-Universität zu Berlin · 2024–2026
+- B.Sc. Computational Engineering, Technische Universität Berlin · 2019–2023
 
-## Requirements
+## Run the site locally
 
-- Node.js `22.11.0` recommended. If you use `nvm`, run:
-
-  ```bash
-  nvm use
-  ```
-
-- npm, which comes with Node.js.
-
-JavaScript projects do not use a Python-style `venv`. The equivalent local dependency folder is `node_modules/`, created by `npm install`. Do not commit `node_modules/`.
-
----
-
-## Local Setup
-
-1. Clone this repository:
-
-   ```bash
-   git clone https://github.com/3L1NK/3L1NK.github.io.git
-   ```
-
-2. Navigate to the project directory:
-
-   ```bash
-   cd 3L1NK.github.io
-   ```
-
-3. Install dependencies:
-
-   ```bash
-   npm install
-   ```
-
-4. Create a local environment file if you want to keep local environment settings:
-
-   ```bash
-   cp .env.example .env
-   ```
-
-   The contact form uses Netlify Forms in production, so no recipient email or secret is exposed in the frontend. In Netlify, enable form detection and create an email notification for the `contact` form addressed to your private inbox.
-
-5. Start the local development server:
-
-   ```bash
-   npm run local
-   ```
-
-6. Open the website:
-
-   ```bash
-   http://127.0.0.1:5173/
-   ```
-
----
-
-## Useful Commands
-
-Run the local dev server:
+The site uses React, Vite, and CSS. Use the Node.js version in `.nvmrc`.
 
 ```bash
+git clone https://github.com/3L1NK/3L1NK.github.io.git
+cd 3L1NK.github.io
+nvm use
+npm ci
 npm run local
 ```
 
-Run lint checks:
+Open [the local site](http://127.0.0.1:5173/). Run `npm run build` to generate the production bundle, `npm run preview` to serve that bundle locally, or `npm run lint` to check the JavaScript.
 
-```bash
-npm run lint
-```
-
-Build the production bundle:
-
-```bash
-npm run build
-```
-
-Preview the production build locally:
-
-```bash
-npm run preview
-```
-
----
-## Future Enhancements
-- Add more interactive animations using libraries like GSAP or Framer Motion.
-- Expand the blog or achievements section to highlight milestones.
-- Implement a dark mode toggle.
-
---- 
-## Contact
-Feel free to reach out through the contact form on the website, or connect on:
-
-- LinkedIn: [LinkedIn](https://www.linkedin.com/in/eric-rusli/)
-- GitHub: [3L1NK](https://github.com/3L1NK)
+The live site uses Netlify Forms for contact messages. Enable form detection and configure a submission notification for the `contact` form in Netlify. Form delivery is available on the deployed site.

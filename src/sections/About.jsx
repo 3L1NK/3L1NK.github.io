@@ -1,7 +1,10 @@
-import { useState } from 'react';
-import Globe from 'react-globe.gl';
+import { lazy, useRef, useState } from 'react';
+import { useMediaQuery } from 'react-responsive';
 
 import Button from '../components/Button.jsx';
+import NearViewport from '../components/NearViewport.jsx';
+
+const Globe = lazy(() => import('react-globe.gl'));
 
 const techStack = [
   { name: 'FastAPI', asset: '/assets/fastapi.svg', top: '25%', left: '34%' },
@@ -12,17 +15,22 @@ const techStack = [
   { name: 'SQL', asset: '/assets/sql.png', top: '50%', left: '18%' },
 ];
 
+const berlin = [{ lat: 52.52, lng: 13.405 }];
+
+const createBerlinPin = () => {
+  const pin = document.createElement('span');
+  pin.className = 'globe-pin';
+  pin.setAttribute('aria-hidden', 'true');
+  return pin;
+};
+
 const About = () => {
   const [techSpinKey, setTechSpinKey] = useState(0);
+  const globeRef = useRef(null);
+  const compactGlobe = useMediaQuery({ maxWidth: 420 });
+  const globeSize = compactGlobe ? 224 : 280;
 
   const handleTechStackSpin = () => setTechSpinKey((currentKey) => currentKey + 1);
-
-  const handleScrollToContact = () => {
-    const contactSection = document.getElementById('contact');
-    if (contactSection) {
-      contactSection.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <section className="c-space my-20" id="about">
@@ -32,12 +40,13 @@ const About = () => {
         {/* Section 1 */}
         <div className="col-span-1 self-start">
           <div className="grid-container h-fit">
-            <img src="/assets/grid1.png" alt="grid-1" className="w-full sm:h-[276px] h-fit object-contain" />
+            <img src="/assets/grid1.png" alt="grid-1" loading="lazy" className="w-full sm:h-[276px] h-fit object-contain" />
 
             <div>
-              <p className="grid-headtext">Hello World, I’m Eric Rusli 🇮🇩</p>
+              <p className="grid-headtext">From production data to voice AI</p>
               <p className="grid-subtext">
-                I&apos;m an Indonesian based in Berlin, Germany. Currently, I&apos;m working full-time as an Applied AI Engineer.
+                I&apos;m Eric, an Indonesian engineer based in Berlin. At ZEISS, I wrote Python scripts to clean and
+                validate production data. Now at Pflegia, I build voice agents that help candidates find relevant jobs.
               </p>
             </div>
           </div>
@@ -159,12 +168,13 @@ const About = () => {
         {/* Section 4 */}
         <div className="self-start">
           <div className="grid-container h-fit">
-            <img src="/assets/grid3.png" alt="grid-3" className="w-full sm:h-[266px] h-fit object-contain" />
+            <img src="/assets/grid3.png" alt="grid-3" loading="lazy" className="w-full sm:h-[266px] h-fit object-contain" />
 
             <div>
-              <p className="grid-headtext">My Passion for Coding</p>
+              <p className="grid-headtext">I like making things move</p>
               <p className="grid-subtext">
-                Bringing ideas to life through code while exploring practical AI and data driven solutions.
+                I love the moment a blank screen turns into something you can play with.
+                The retro desk on this site is my playground for motion, lighting, and little details you notice on a second look.
               </p>
             </div>
           </div>
@@ -175,40 +185,29 @@ const About = () => {
         {/* Section 3 (Globe) */}
         <div className="col-span-1 self-start">
           <div className="grid-container h-fit">
-            <div className="rounded-3xl w-full sm:h-[326px] h-fit flex justify-center items-center">
-              <Globe
-                height={326}
-                width={326}
-                backgroundColor="rgba(0, 0, 0, 0)"
-                backgroundImageOpacity={0.5}
-                showAtmosphere
-                showGraticules
-                globeImageUrl="//unpkg.com/three-globe/example/img/earth-night.jpg"
-                bumpImageUrl="//unpkg.com/three-globe/example/img/earth-topology.png"
-                labelsData={[{ lat: 52.52, lng: 13.405, text: 'Berlin, Germany', color: 'white', size: 25 }]}
-              />
+            <div className="w-full overflow-hidden rounded-3xl" style={{ height: globeSize }}>
+              <NearViewport className="flex h-full w-full items-center justify-center">
+                <Globe
+                  ref={globeRef}
+                  onGlobeReady={() => globeRef.current?.pointOfView({ lat: 43, lng: 10, altitude: 2.2 })}
+                  height={globeSize}
+                  width={globeSize}
+                  backgroundColor="rgba(0, 0, 0, 0)"
+                  backgroundImageOpacity={0.5}
+                  showAtmosphere
+                  showGraticules
+                  globeImageUrl="//unpkg.com/three-globe/example/img/earth-night.jpg"
+                  bumpImageUrl="//unpkg.com/three-globe/example/img/earth-topology.png"
+                  htmlElementsData={berlin}
+                  htmlElement={createBerlinPin}
+                  htmlAltitude={0.01}
+                />
+              </NearViewport>
             </div>
             <div>
-              <p className="grid-headtext">I’m very flexible with time zone communications & locations</p>
-              <p className="grid-subtext">I&apos;m based in Berlin, Germany and open to remote work worldwide.</p>
-              <Button name="Contact Me" isBeam containerClass="w-full mt-10" onClick={handleScrollToContact} />
-            </div>
-          </div>
-        </div>
-        
-        {/* Section 5 (Private contact CTA) */}
-        <div id="email-card" className="xl:col-span-1 self-start">
-          <div className="grid-container h-fit">
-            <img
-              src="/assets/grid4.png"
-              alt="grid-4"
-              className="w-full h-[126px] object-cover object-top"
-            />
-
-            <div className="space-y-2">
-              <p className="grid-headtext text-center">Let&apos;s talk</p>
-              <p className="grid-subtext text-center">Send a message through the contact form. My email stays private.</p>
-              <Button name="Open Contact Form" isBeam containerClass="w-full mt-5" onClick={handleScrollToContact} />
+              <p className="grid-headtext">Based in Berlin</p>
+              <p className="grid-subtext">I work from Berlin, Germany and collaborate remotely across time zones.</p>
+              <Button href="#contact" name="Get in touch" containerClass="w-full mt-5" />
             </div>
           </div>
         </div>
